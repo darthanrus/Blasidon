@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b09">
+  <meta name="description" content="Blasidon's Terminal — a browser-based command line and arcade.">
+  <title>Blasidon OS 2.0.0</title>
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="assets/blasidon-b.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/terminal.css">
+  <link rel="stylesheet" href="css/games.css">
+  <script src="js/utilities.js" defer></script>
+  <script src="js/games.js" defer></script>
+  <script src="js/gaming-data.js" defer></script>
+  <script src="js/profile-data.js" defer></script>
+  <script src="js/commands.js" defer></script>
+  <script src="js/terminal.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body class="terminal-only">
+  <div class="boot-screen" id="bootScreen" role="status" aria-label="Starting Blasidon OS">
+    <div class="boot-stars" aria-hidden="true"></div>
+    <div class="boot-scanline" aria-hidden="true"></div>
+    <div class="boot-sigil-stage" aria-hidden="true">
+      <div class="boot-orbit boot-orbit-a"></div>
+      <div class="boot-orbit boot-orbit-b"></div>
+      <div class="boot-orbit boot-orbit-c"></div>
+      <div class="boot-crosshair"></div>
+      <div class="boot-emblem"><img src="assets/images/blasidon-emblem.webp" alt=""></div>
+      <div class="boot-rune">✦</div>
+    </div>
+    <div class="boot-mark">BLASIDON OS<span class="boot-cursor">_</span></div>
+    <div class="boot-subtitle">PERSONAL DESKTOP ENVIRONMENT</div>
+    <div class="boot-progress"><span id="bootProgress"></span></div>
+    <div class="boot-log" id="bootLog">AWAKENING THE INTERFACE</div>
+    <div class="boot-status"><span>LOCAL SESSION // READYING</span><span id="bootPercent">00%</span></div>
+    <div class="boot-skip">PRESS ANY KEY TO ENTER</div>
+  </div>
+  <section class="signin-screen" id="signinScreen" aria-label="Blasidon OS lock screen" hidden>
+    <div class="lock-screen-wallpaper" aria-hidden="true"></div>
+    <div class="lock-status"><span class="lock-status-left">BLASIDON OS</span><span class="lock-status-right">◉ &nbsp; 100% ▰</span></div>
+    <div class="lock-content">
+      <div class="lock-date" id="lockDate"></div>
+      <time class="lock-time" id="lockClock"></time>
+      <div class="lock-profile"><img class="lock-avatar" src="assets/noir-profile.webp" alt="NOIR profile picture"><span>NOIR</span></div>
+      <div class="lock-indicator" aria-hidden="true"><span></span></div>
+    </div>
+  </section>
+
+  <div class="os-desktop" id="osDesktop" aria-label="Blasidon OS desktop" hidden>
+    <div class="desktop-wallpaper" aria-hidden="true"></div>
+    <header class="desktop-topbar"><span class="desktop-brand"><img src="assets/blasidon-b.png" alt=""> BLASIDON OS</span><span class="desktop-top-status">PERSONAL WORKSTATION</span></header>
+    <nav class="desktop-icons" aria-label="Desktop applications">
+      <button class="desktop-icon" id="desktopTerminal" type="button"><span class="desktop-icon-art terminal-art">&gt;_</span><span>Terminal</span></button>
+      <button class="desktop-icon" id="desktopGames" type="button"><span class="desktop-icon-art games-art">▦</span><span>Games</span></button>
+      <button class="desktop-icon" id="desktopAbout" type="button"><span class="desktop-icon-art about-art">◈</span><span>About Me</span></button>
+      <button class="desktop-icon" id="desktopSettings" type="button"><span class="desktop-icon-art settings-art">⚙</span><span>Settings</span></button>
+      <button class="desktop-icon" id="desktopMusic" type="button"><span class="desktop-icon-art music-art">♫</span><span>Music</span></button>
+    </nav>
+    <main class="terminal-shell os-window" id="terminalWindow" aria-label="Blasidon OS Terminal" hidden>
+      <section class="terminal-section" id="terminal" aria-label="Terminal interface">
+        <div class="terminal-window panel">
+          <div class="terminal-titlebar">
+            <div class="window-controls"><button class="window-dot close-dot" id="windowClose" type="button" aria-label="Close window"></button><button class="window-dot minimize-dot" id="windowMinimize" type="button" aria-label="Minimize window"></button><button class="window-dot maximize-dot" id="windowMaximize" type="button" aria-label="Maximize window"></button></div>
+            <span class="terminal-window-title"><img src="assets/blasidon-b.png" alt="" aria-hidden="true"><span>Blasidon OS</span></span>
+            <button id="clearTerminal" class="tiny-button" type="button">CLEAR</button>
+          </div>
+          <div class="terminal-output" id="terminalOutput" role="log" aria-live="polite" aria-label="Terminal output">
+            <div class="output-line welcome-line">BLASIDON OS [Version 2.0.0]</div>
+            <div class="output-line muted">Interactive browser shell initialised.</div>
+            <div class="output-line muted">Type <span class="green">help</span> to view commands. Use ↑ / ↓ for history and TAB to autocomplete.</div>
+          </div>
+          <form id="terminalForm" class="terminal-input-row" autocomplete="off">
+            <label for="terminalInput"><span class="prompt-user">noir@blasidon</span><span class="prompt-path">:~$</span></label>
+            <input id="terminalInput" name="command" type="text" spellcheck="false" autocapitalize="off" aria-label="Enter terminal command" placeholder="Enter command..." autocomplete="off">
+            <button type="submit" class="send-command" aria-label="Run command">↵</button>
+          </form>
+        </div>
+      </section>
+    </main>
+    <section class="about-window" id="aboutWindow" hidden aria-label="About me">
+      <header class="about-titlebar"><span>◈ &nbsp; ABOUT ME // NOIR</span><button id="aboutClose" type="button" aria-label="Close About Me">×</button></header>
+      <div class="about-content">
+        <div class="about-profile">
+          <img src="assets/noir-profile.webp" alt="NOIR profile picture">
+          <div><p class="about-kicker">A QUESTIONABLE ENTITY HAS ENTERED THE CHAT</p><h2>NOIR</h2><p class="about-role">HEAVENLY DEMON EMPEROR <span>// THE UNOFFICIAL TITLE</span></p></div>
+        </div>
+        <div class="about-rule"></div>
+        <p class="about-subtitle">Professional enjoyer. Reluctant participant in the machinery of being alive.</p>
+        <h3>THE HUMAN(ISH) FILE</h3>
+        <blockquote>“I love all that is enjoyable, but I hate all that is needed to enjoy.”</blockquote>
+        <p class="about-description">A collector of good experiences and avoidable side quests. I play games, occasionally watch movies, read books, and investigate food that looks like it might change my life. I have no grand five-year plan. I am currently accepting side quests, snacks, and compelling reasons to leave the house.</p>
+        <p class="about-status"><span>CURRENT STATUS</span> loading purpose... please do not turn off the universe.</p>
+      </div>
+    </section>
+    <section class="settings-window" id="settingsWindow" hidden aria-label="Desktop settings">
+      <header class="settings-titlebar"><span>⚙ &nbsp; SYSTEM SETTINGS</span><button id="settingsClose" type="button" aria-label="Close settings">×</button></header>
+      <div class="settings-content">
+        <aside class="settings-sidebar"><button class="settings-tab active" data-settings-tab="system" type="button">System</button><button class="settings-tab" data-settings-tab="games" type="button">Games</button><button class="settings-tab" data-settings-tab="appearance" type="button">Appearance</button><button class="settings-tab" data-settings-tab="updates" type="button">Updates</button></aside>
+        <div class="settings-pane" id="settingsPane">
+          <div class="settings-view" data-settings-view="system"><p class="settings-kicker">OPERATING SYSTEM</p><h2>Blasidon OS</h2><p class="settings-version">Version 2.0.0</p><div class="settings-info-row"><span>Build</span><strong>BLD-200</strong></div><div class="settings-info-row"><span>Session</span><strong>LOCAL / GUEST</strong></div><div class="settings-info-row"><span>Environment</span><strong>WEB DESKTOP</strong></div></div>
+          <div class="settings-view" data-settings-view="games" hidden><p class="settings-kicker">APPLICATIONS</p><h2>Games</h2><p class="settings-description">Open the game library and arcade from the terminal.</p><button class="settings-launch" id="settingsLaunchGames" type="button">OPEN GAME LIBRARY <span>↗</span></button><div class="settings-info-row"><span>Game tools</span><strong>LIBRARY / ARCADE / ANALYTICS</strong></div></div>
+          <div class="settings-view" data-settings-view="appearance" hidden><p class="settings-kicker">PERSONALISATION</p><h2>Appearance & sound</h2><p class="settings-description">Adjust the terminal accent and interface feedback for this browser.</p><div class="settings-setting"><label for="osThemeSelect">Accent theme</label><select id="osThemeSelect"><option value="green">Green</option><option value="amber">Amber</option><option value="ice">Ice</option></select></div><div class="settings-setting"><span>Interface sounds</span><button class="settings-toggle" id="osSoundToggle" type="button" aria-pressed="false">OFF</button></div><p class="settings-footnote">Preferences are stored locally in this browser.</p></div>
+          <div class="settings-view" data-settings-view="updates" hidden><p class="settings-kicker">RELEASE HISTORY</p><h2>System updates</h2><p class="settings-version">BLASIDON OS // VERSION 2.0.0</p><div class="update-entry"><div><strong>2.0.0</strong><span> CURRENT RELEASE</span></div><ul><li>Added the Shell Reference command guide to terminal help.</li><li>Made the terminal frame adapt to phone widths, heights and orientation changes.</li><li>Reworked terminal-only sizing and safe-area boundaries without changing terminal command internals or other apps.</li></ul></div><div class="update-entry"><div><strong>1.0.1</strong><span> PREVIOUS RELEASE</span></div><ul>
+<li>Terminal minimize preserves the active session; Exit clears its output, input and command history. Maximize and restore only resize the terminal window.</li>
+<li>Updated the system release label to 1.0.1 and refined window dragging for smoother motion.</li>
+<li>Added draggable application windows with focus stacking.</li>
+<li>Added live device battery level and charging status where browser support is available.</li>
+<li>Adjusted application dimensions and terminal workspace to stay clear of the taskbar.</li><li>Restored the original dark desktop wallpaper and removed the supplied character wallpaper.</li><li>Rebuilt the lock screen with an iPad-inspired full-screen clock, date and profile; any key unlocks.</li><li>Fixed Music app window placement and desktop/taskbar launch behaviour.</li><li>Removed duplicate clock displays; taskbar now owns the local date and time.</li><li>Refined the lock screen and added a smoother unlock transition.</li><li>Disabled text selection across the desktop while keeping terminal output copyable.</li><li>Reworked Settings with System, Games, Appearance and Updates sections.</li><li>Added a local music player with two supplied tracks, playback, seeking and volume.</li><li>Updated system version and build identifiers.</li></ul></div><div class="update-entry"><div><strong>1.0.0</strong><span> INITIAL DESKTOP RELEASE</span></div><ul><li>Boot animation, NOIR sign-in and desktop environment.</li><li>Terminal window controls, command system, game library and analytics.</li><li>Games, About Me window, custom desktop wallpaper and visitor-local taskbar clock.</li><li>Monochrome startup emblem, browser icon and terminal visual refinements.</li></ul></div></div>
+        </div>
+      </div>
+    </section>
+    <footer class="desktop-taskbar"><button class="taskbar-start" id="taskbarStart" type="button"><img src="assets/blasidon-b.png" alt=""> BLASIDON</button><button class="taskbar-app" id="taskbarTerminal" type="button"><span class="taskbar-app-glyph">&gt;_</span> Terminal</button><button class="taskbar-app" id="taskbarAbout" type="button"><span class="taskbar-app-glyph">◈</span> About Me</button><button class="taskbar-app" id="taskbarMusic" type="button"><span class="taskbar-app-glyph">♫</span> Music</button><span class="taskbar-spacer"></span><span class="taskbar-session">NOIR / LOCAL SESSION</span><span class="battery-status" id="batteryStatus" title="Battery status"><span class="battery-glyph" id="batteryGlyph">▰</span><span id="batteryPercent">--%</span></span><span class="taskbar-datetime"><time id="taskbarDate"></time><time id="taskbarClock"></time></span></footer>
+    <section class="music-window" id="musicWindow" hidden aria-label="Music player">
+      <header class="music-titlebar"><span>♫ &nbsp; BLASIDON MUSIC</span><button id="musicClose" type="button" aria-label="Close music player">×</button></header>
+      <div class="music-content">
+        <div class="music-artwork"><span>♫</span><small>LOCAL AUDIO PLAYER</small></div>
+        <p class="music-kicker">NOW PLAYING</p><h2 id="musicTrackTitle">No Surprises</h2><p id="musicTrackArtist" class="music-artist">Radiohead</p>
+        <div class="music-progress-row"><span id="musicCurrentTime">0:00</span><input id="musicSeek" type="range" min="0" max="1000" value="0" aria-label="Seek track"><span id="musicDuration">0:00</span></div>
+        <div class="music-controls"><button id="musicPrevious" type="button" aria-label="Previous track">|◀</button><button id="musicPlay" class="music-play" type="button" aria-label="Play">▶</button><button id="musicNext" type="button" aria-label="Next track">▶|</button></div>
+        <div class="music-volume"><span>VOLUME</span><input id="musicVolume" type="range" min="0" max="1" step="0.01" value="0.8" aria-label="Volume"></div>
+        <div class="music-library"><div class="music-library-heading">YOUR TRACKS <span>2 FILES</span></div>
+          <button class="music-track active" data-track="0" type="button"><span>01</span><span><strong>No Surprises</strong><small>Radiohead</small></span><span>MP3</span></button>
+          <button class="music-track" data-track="1" type="button"><span>02</span><span><strong>A Thousand Years</strong><small>Christina Perri</small></span><span>MP3</span></button>
+        </div>
+      </div>
+      <audio id="musicAudio" preload="metadata"></audio>
+    </section>
+  </div>
+
+
+  <div class="game-modal" id="gameModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="gameModalTitle">
+    <div class="modal-backdrop" data-close="true"></div>
+    <section class="game-dialog panel">
+      <header class="modal-header">
+        <div><p class="eyebrow">BLASIDON OS ARCADE</p><h2 id="gameModalTitle">GAME</h2></div>
+        <button id="closeGameModal" class="modal-close" type="button" aria-label="Close game">×</button>
+      </header>
+      <div class="game-modal-body" id="gameModalBody"></div>
+    </section>
+  </div>
+</body>
+</html>
