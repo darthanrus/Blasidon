@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080d0b" />
+  <meta name="description" content="Bladison — gamer, world explorer, player one. Enter the terminal." />
+  <title>BLADISON // PLAYER ONE</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="stylesheet" href="./styles/main.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Bladison home">
+        <span class="brand-mark">B</span><span>BLADISON<span class="brand-dot">_</span></span>
+      </a>
+      <button class="mobile-nav-toggle" id="mobile-menu" type="button" aria-expanded="false">MENU +</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <a href="#terminal">TERMINAL</a><a href="#about">ABOUT</a><a href="#profiles">PROFILES</a><a href="#comments">GUESTBOOK</a>
+      </nav>
+      <div class="header-status"><span class="status-light"></span> SYSTEM ONLINE</div>
+    </header>
+
+    <main id="top">
+      <section class="hero section-container">
+        <div class="hero-topline"><span>PERSONAL WEBSPACE // EST. 2026</span><span>USER: BLADISON</span></div>
+        <div class="hero-layout">
+          <div class="hero-copy">
+            <div class="micro-label"><span class="micro-line"></span> PLAYER ONE HAS ENTERED THE CHAT</div>
+            <h1>HELLO,<br /><span class="hero-name">I'M BLADISON</span><span class="hero-caret">_</span></h1>
+            <p class="hero-description">Gamer. World explorer. Professional "one more round" enthusiast. This is my little corner of the internet — boot up and take a look around.</p>
+            <div class="hero-actions">
+              <a class="action-primary" href="#terminal">ENTER TERMINAL <span>↘</span></a>
+              <a class="action-secondary" href="#about">WHO AM I? <span>↗</span></a>
+            </div>
+            <div class="hero-quick-links">
+              <span>QUICK CONNECT</span>
+              <a href="https://discord.com/users/1121858423970078861" target="_blank" rel="noopener noreferrer">DIS <b>↗</b></a>
+              <a href="https://steamcommunity.com/profiles/76561199249888484/" target="_blank" rel="noopener noreferrer">STEAM <b>↗</b></a>
+            </div>
+          </div>
+          <div class="hero-console-wrap" aria-hidden="true">
+            <div class="orbit-ring ring-one"></div><div class="orbit-ring ring-two"></div>
+            <div class="console-emblem">
+              <div class="emblem-top"><span>BLD.SYS</span><span>001</span></div>
+              <div class="emblem-letter">B<span>.</span></div>
+              <div class="emblem-bottom"><span>PLAYER PROFILE</span><span>∞</span></div>
+            </div>
+            <div class="floating-label label-a"><span class="tiny-green-dot"></span> GAMING MODE: ACTIVE</div>
+            <div class="floating-label label-b">NO SAVE POINT NEEDED <span>✳</span></div>
+            <div class="decor-cross cross-a">+</div><div class="decor-cross cross-b">+</div>
+          </div>
+        </div>
+        <div class="hero-bottomline"><span>SCROLL TO EXPLORE</span><span class="scroll-indicator"><i></i></span><span>01 / 04</span></div>
+      </section>
+
+      <section id="terminal" class="terminal-section section-container">
+        <div class="section-kicker"><span>01</span><i></i> INTERACTIVE COMMAND LINE</div>
+        <div class="terminal-window">
+          <div class="terminal-titlebar">
+            <div class="window-controls"><span></span><span></span><span></span></div>
+            <div class="terminal-title">bladison@personal-webspace: ~</div><div class="terminal-version">RUST / WASM</div>
+          </div>
+          <div class="terminal-body">
+            <div class="terminal-welcome">
+<pre class="ascii-logo"> ____  _       _    ____ ___ ____  ___  _   _
+| __ )| | __ _|  _|/ ___|_ _/ ___|/ _ \| \ | |
+|  _ \| |/ _` | |  \___ \| | |   | | | |  \| |
+| |_) | | (_| | |   ___) | | |___| |_| | |\  |
+|____/|_|\__,_|_|  |____/___\____|\___/|_| \_|</pre>
+              <div class="welcome-copy">
+                <p class="terminal-green">BLADISON TERMINAL [VERSION 1.0]</p>
+                <p>Welcome, visitor. The system is ready.</p>
+                <p>Type <b>help</b> or click a command below.</p>
+              </div>
+            </div>
+            <div class="terminal-output" id="terminal-output" aria-live="polite">
+              <div class="terminal-entry"><div class="terminal-command"><span class="prompt">visitor@bladison:~$</span> boot</div><div class="terminal-response response-success">BLADISON TERMINAL — SESSION INITIALIZED</div></div>
+              <div class="terminal-entry"><div class="terminal-command"><span class="prompt">visitor@bladison:~$</span> help</div><div class="terminal-response">Available: about · games · dis · steam · comment · clear · help</div></div>
+            </div>
+            <form class="command-form" id="command-form">
+              <label class="prompt" for="command-input">visitor@bladison:~$</label>
+              <input id="command-input" class="command-input" type="text" autocomplete="off" spellcheck="false" placeholder="type a command..." />
+              <button type="submit" class="run-button">RUN ↵</button>
+            </form>
+          </div>
+          <div class="terminal-footer"><span><i></i> READY</span><span>UTF-8</span><span>RUST / WEBASSEMBLY</span><span id="terminal-line-count">LINES: 2</span></div>
+        </div>
+        <div class="command-shortcuts">
+          <span class="shortcut-label">TRY A COMMAND</span>
+          <button type="button" data-command="help">help</button>
+          <button type="button" data-command="about">about</button>
+          <button type="button" data-command="dis">dis ↗</button>
+          <button type="button" data-command="steam">steam ↗</button>
+          <button type="button" data-command="games">games</button>
+          <button type="button" data-command="comment">comment</button>
+          <button type="button" data-command="clear">clear</button>
+        </div>
+      </section>
+
+      <section id="about" class="about-section section-container">
+        <div class="section-kicker"><span>02</span><i></i> USER PROFILE</div>
+        <div class="about-layout">
+          <div class="about-heading"><p class="eyebrow">IDENTITY.DAT</p><h2>JUST A<br />PLAYER IN A<br /><span>BIG DIGITAL WORLD.</span></h2></div>
+          <div class="about-detail">
+            <div class="profile-chip"><span class="profile-avatar">B</span><div><strong>BLADISON</strong><small>PLAYER / HUMAN / GAMER</small></div><span class="profile-online">ONLINE</span></div>
+            <p class="about-lead">I'm Bladison, and I like gaming.</p>
+            <p class="about-copy">I enjoy jumping into different games, exploring the worlds they create, and finding new experiences worth spending time in. This site is my personal digital space — a small profile, a terminal to play with, and a place to connect.</p>
+            <p class="about-copy muted-copy">More lore, favourite titles, projects and achievements can be added as the story develops.</p>
+            <div class="stats-row"><div><b>01</b><span>PLAYER</span></div><div><b>∞</b><span>WORLDS TO EXPLORE</span></div><div><b>GG</b><span>ALWAYS</span></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="profiles" class="profiles-section">
+        <div class="section-container">
+          <div class="section-kicker"><span>03</span><i></i> CONNECTION PORTS</div>
+          <div class="profiles-heading">
+            <div><p class="eyebrow">FIND ME OUT THERE</p><h2>THE SOCIAL<br /><span>LOADOUT.</span></h2></div>
+            <p class="profiles-intro">Two portals. One player. Click a profile to jump straight to it.</p>
+          </div>
+          <div class="profile-links">
+            <a class="profile-link discord-link" href="https://discord.com/users/1121858423970078861" target="_blank" rel="noopener noreferrer">
+              <div class="profile-link-top"><span>PORT 01 / SOCIAL</span><span class="external-mark">↗</span></div>
+              <div class="social-symbol discord-symbol">D</div>
+              <div class="profile-link-bottom"><div><small>COMMAND: DIS</small><h3>DISCORD</h3><p>Open my Discord profile</p></div><span class="launch-button">LAUNCH ↗</span></div>
+            </a>
+            <a class="profile-link steam-link" href="https://steamcommunity.com/profiles/76561199249888484/" target="_blank" rel="noopener noreferrer">
+              <div class="profile-link-top"><span>PORT 02 / GAME LIBRARY</span><span class="external-mark">↗</span></div>
+              <div class="social-symbol steam-symbol">S</div>
+              <div class="profile-link-bottom"><div><small>COMMAND: STEAM</small><h3>STEAM</h3><p>Open my Steam profile</p></div><span class="launch-button">LAUNCH ↗</span></div>
+            </a>
+          </div>
+          <div class="profile-hint"><span class="hint-dot"></span> EXTERNAL LINKS OPEN IN A NEW TAB</div>
+        </div>
+      </section>
+
+      <section class="end-section section-container">
+        <div class="end-bracket">[ END OF TRANSMISSION? ]</div>
+        <h2>NOT QUITE.<br /><span>LEAVE A TRACE.</span></h2>
+        <p>Scroll down and drop a message in the guestbook.</p>
+        <a href="#comments" class="scroll-button">OPEN GUESTBOOK <span>↓</span></a>
+      </section>
+
+      <section id="comments" class="comments-section section-container">
+        <div class="section-kicker"><span>04</span><i></i> VISITOR GUESTBOOK</div>
+        <div class="comments-heading">
+          <div><p class="eyebrow">MESSAGE BUFFER</p><h2>LEAVE A<br /><span>COMMENT.</span></h2></div>
+          <p class="comments-intro">Drop a message, say hello, or recommend a game. Keep it friendly — this is a chill zone.</p>
+        </div>
+        <div class="guestbook-layout">
+          <div class="comment-form-panel">
+            <div class="panel-title"><span class="panel-status"></span> NEW TRANSMISSION <span class="panel-index">FORM.001</span></div>
+            <form class="comment-form" id="comment-form">
+              <label for="visitor-name">YOUR HANDLE <span>OPTIONAL</span></label>
+              <input id="visitor-name" maxlength="28" placeholder="Guest" />
+              <label for="visitor-message">YOUR MESSAGE <span>500 CHAR MAX</span></label>
+              <textarea id="visitor-message" rows="5" maxlength="500" required placeholder="Type your message here..."></textarea>
+              <div class="form-submit-row"><span class="character-count" id="character-count">0 / 500</span><button class="send-button" type="submit">POST MESSAGE <span>↗</span></button></div>
+              <p class="comment-notice" id="comment-notice" aria-live="polite"></p>
+            </form>
+          </div>
+          <div class="comment-list-panel">
+            <div class="panel-title"><span class="panel-status"></span> INCOMING TRANSMISSIONS <span class="panel-index" id="comment-total">00</span></div>
+            <div id="comment-list" class="comment-list">
+              <div class="empty-comments"><div class="empty-comment-icon">···</div><strong>NO MESSAGES YET</strong><p>Be the first visitor to leave a trace.</p></div>
+            </div>
+          </div>
+        </div>
+        <p class="storage-notice"><span>ⓘ</span> DEMO MODE: messages are stored only in this browser. They are not shared with other visitors until a backend/database is connected.</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-main section-container">
+        <a class="brand footer-brand" href="#top"><span class="brand-mark">B</span><span>BLADISON<span class="brand-dot">_</span></span></a>
+        <div class="footer-note">THANKS FOR VISITING. <b>GG.</b></div>
+        <a class="back-top" href="#top">BACK TO TOP ↑</a>
+      </div>
+      <div class="footer-bottom section-container"><span>© 2026 BLADISON</span><span>BUILT WITH RUST + WEBASSEMBLY</span><span>PLAYER ONE // OFFLINE</span></div>
+    </footer>
+  </div>
+  <script type="module">
+    import init from "./pkg/bladison_terminal.js";
+    init();
+  </script>
+</body>
+</html>
