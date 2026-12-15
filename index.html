@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101827" />
+  <meta name="description" content="Blasidon — interactive website starter." />
+  <title>Blasidon</title>
+  <link rel="stylesheet" href="./style.css" />
+  <!-- Vue 3 loaded directly from CDN; no build step required. -->
+  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div id="app" v-cloak>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="Blasidon home">BLASIDON<span>.</span></a>
+      <span class="header-note">A new project starts here</span>
+    </header>
+
+    <main class="hero">
+      <div class="eyebrow"><span class="status-dot"></span> YOUR SPACE ON THE WEB</div>
+      <h1>Build something<br /><span>interactive.</span></h1>
+      <p class="intro">
+        This is the starting point for Blasidon. Vue is connected and ready;
+        you can add pages, features, and content as the project grows.
+      </p>
+
+      <section class="workspace" aria-labelledby="workspace-title">
+        <div class="workspace-heading">
+          <div>
+            <p class="section-kicker">STARTER INTERACTION</p>
+            <h2 id="workspace-title">Your workspace</h2>
+          </div>
+          <span class="vue-tag">VUE 3 READY</span>
+        </div>
+
+        <div class="counter-panel">
+          <div>
+            <p class="panel-label">Interactive counter</p>
+            <p class="counter-value" aria-live="polite">{{ count }}</p>
+          </div>
+          <div class="counter-actions">
+            <button class="button button-muted" @click="decrement" aria-label="Decrease counter">−</button>
+            <button class="button button-primary" @click="increment">Increase</button>
+            <button class="button button-muted" @click="reset">Reset</button>
+          </div>
+        </div>
+
+        <div class="todo-panel">
+          <div class="todo-title-row">
+            <div>
+              <p class="panel-label">PROJECT NOTES</p>
+              <h3>Things to build</h3>
+            </div>
+            <span class="task-count">{{ remainingCount }} remaining</span>
+          </div>
+          <form class="add-form" @submit.prevent="addTask">
+            <label class="sr-only" for="new-task">New project note</label>
+            <input id="new-task" v-model.trim="newTask" placeholder="Add your first idea..." autocomplete="off" />
+            <button class="button button-primary" type="submit" :disabled="!newTask">Add</button>
+          </form>
+          <ul class="task-list" v-if="tasks.length">
+            <li v-for="task in tasks" :key="task.id" class="task-item" :class="{ completed: task.done }">
+              <label class="task-label">
+                <input type="checkbox" v-model="task.done" />
+                <span>{{ task.text }}</span>
+              </label>
+              <button class="delete-button" @click="removeTask(task.id)" :aria-label="'Delete ' + task.text">×</button>
+            </li>
+          </ul>
+          <p class="empty-state" v-else>No notes yet. Add an idea above to get started.</p>
+        </div>
+      </section>
+      <p class="footer-note">A clean foundation. Your next idea goes here.</p>
+    </main>
+  </div>
+  <noscript>This site needs JavaScript enabled to run its interactive features.</noscript>
+</body>
+</html>
