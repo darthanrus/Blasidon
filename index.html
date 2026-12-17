@@ -109,14 +109,61 @@
           <div class="settings-view" data-settings-view="system"><p class="settings-kicker">OPERATING SYSTEM</p><h2>Blasidon OS</h2><p class="settings-version">Version 2.0.0</p><div class="settings-info-row"><span>Build</span><strong>BLD-200</strong></div><div class="settings-info-row"><span>Session</span><strong>LOCAL / GUEST</strong></div><div class="settings-info-row"><span>Environment</span><strong>WEB DESKTOP</strong></div></div>
           <div class="settings-view" data-settings-view="games" hidden><p class="settings-kicker">APPLICATIONS</p><h2>Games</h2><p class="settings-description">Open the game library and arcade from the terminal.</p><button class="settings-launch" id="settingsLaunchGames" type="button">OPEN GAME LIBRARY <span>↗</span></button><div class="settings-info-row"><span>Game tools</span><strong>LIBRARY / ARCADE / ANALYTICS</strong></div></div>
           <div class="settings-view" data-settings-view="appearance" hidden><p class="settings-kicker">PERSONALISATION</p><h2>Appearance & sound</h2><p class="settings-description">Adjust the terminal accent and interface feedback for this browser.</p><div class="settings-setting"><label for="osThemeSelect">Accent theme</label><select id="osThemeSelect"><option value="green">Green</option><option value="amber">Amber</option><option value="ice">Ice</option></select></div><div class="settings-setting"><span>Interface sounds</span><button class="settings-toggle" id="osSoundToggle" type="button" aria-pressed="false">OFF</button></div><p class="settings-footnote">Preferences are stored locally in this browser.</p></div>
-          <div class="settings-view" data-settings-view="updates" hidden><p class="settings-kicker">RELEASE HISTORY</p><h2>System updates</h2><p class="settings-version">BLASIDON OS // VERSION 2.0.0</p><div class="update-entry"><div><strong>2.0.0</strong><span> CURRENT RELEASE</span></div><ul><li>Added the Shell Reference command guide to terminal help.</li><li>Made the terminal frame adapt to phone widths, heights and orientation changes.</li><li>Reworked terminal-only sizing and safe-area boundaries without changing terminal command internals or other apps.</li></ul></div><div class="update-entry"><div><strong>1.0.1</strong><span> PREVIOUS RELEASE</span></div><ul>
-<li>Terminal minimize preserves the active session; Exit clears its output, input and command history. Maximize and restore only resize the terminal window.</li>
-<li>Updated the system release label to 1.0.1 and refined window dragging for smoother motion.</li>
-<li>Added draggable application windows with focus stacking.</li>
-<li>Added live device battery level and charging status where browser support is available.</li>
-<li>Adjusted application dimensions and terminal workspace to stay clear of the taskbar.</li><li>Restored the original dark desktop wallpaper and removed the supplied character wallpaper.</li><li>Rebuilt the lock screen with an iPad-inspired full-screen clock, date and profile; any key unlocks.</li><li>Fixed Music app window placement and desktop/taskbar launch behaviour.</li><li>Removed duplicate clock displays; taskbar now owns the local date and time.</li><li>Refined the lock screen and added a smoother unlock transition.</li><li>Disabled text selection across the desktop while keeping terminal output copyable.</li><li>Reworked Settings with System, Games, Appearance and Updates sections.</li><li>Added a local music player with two supplied tracks, playback, seeking and volume.</li><li>Updated system version and build identifiers.</li></ul></div><div class="update-entry"><div><strong>1.0.0</strong><span> INITIAL DESKTOP RELEASE</span></div><ul><li>Boot animation, NOIR sign-in and desktop environment.</li><li>Terminal window controls, command system, game library and analytics.</li><li>Games, About Me window, custom desktop wallpaper and visitor-local taskbar clock.</li><li>Monochrome startup emblem, browser icon and terminal visual refinements.</li></ul></div></div>
-        </div>
-      </div>
+          
+<div class="settings-view" data-settings-view="updates" hidden>
+  <p class="settings-kicker">RELEASE HISTORY</p>
+  <h2>System updates</h2>
+  <p class="settings-version">BLASIDON OS // VERSION 2.0.0</p>
+
+  <div class="update-entry">
+    <div><strong>2.0.0</strong><span> CURRENT RELEASE</span></div>
+    <ul>
+      <li>Added shell commands to terminal help.</li>
+      <li>Made terminal sizing responsive to phone and desktop viewport dimensions.</li>
+      <li>Consolidated terminal-only frame rules; other application windows and terminal command internals remain unchanged.</li>
+    </ul>
+  </div>
+
+  <div class="update-entry">
+    <div><strong>1.0.3</strong><span> PREVIOUS RELEASE</span></div>
+    <ul>
+      <li>Replaced the sign-in card with a full-screen, tablet-inspired lock screen showing the local date, large local time and NOIR profile image. Any key or pointer press unlocks the desktop.</li>
+      <li>Moved the Music window into the desktop layer and hardened its open/close handling so both desktop and taskbar launchers work.</li>
+      <li>Application windows can be dragged by their title bars and brought to the front when selected.</li>
+      <li>The terminal workspace is sized within the desktop area and remains above the taskbar.</li>
+      <li>Settings, About and Music windows have responsive maximum sizes and scrollable content.</li>
+      <li>Added live battery percentage and charging state using the browser Battery Status API where supported.</li>
+      <li>Restored the original monochrome radial/grid desktop wallpaper.</li>
+      <li>Removed redundant lock-screen and topbar clocks; the taskbar displays the visitor's local date and time.</li>
+      <li>Refined the sign-in screen with a smooth crossfade/zoom transition into the desktop.</li>
+      <li>Expanded Settings with System, Games, Appearance and Updates tabs. Theme and sound preferences are saved locally.</li>
+      <li>Added a desktop/taskbar Music app with two supplied MP3 files and standard playback controls.</li>
+      <li>Updated the system version to 1.0.1 (build BLD-101).</li>
+    </ul>
+  </div>
+
+  <div class="update-entry">
+    <div><strong>1.0.1</strong><span> PREVIOUS RELEASE</span></div>
+    <ul>
+      <li>Terminal minimize preserves the live session and restores it unchanged.</li>
+      <li>Terminal Exit clears the visible session, current input, and saved command history.</li>
+      <li>Maximize and restore only resize the terminal window.</li>
+      <li>Set the current system version and build label to 1.0.1 / BLD-101.</li>
+      <li>Refined desktop window dragging with animation-frame-coalesced pointer movement and compositor transforms for smoother motion.</li>
+    </ul>
+  </div>
+
+  <div class="update-entry">
+    <div><strong>1.0.0</strong><span> INITIAL DESKTOP RELEASE</span></div>
+    <ul>
+      <li>Boot animation, NOIR sign-in and desktop environment.</li>
+      <li>Terminal window controls, command system, game library and analytics.</li>
+      <li>Games, About Me window, custom desktop wallpaper and visitor-local taskbar clock.</li>
+      <li>Monochrome startup emblem, browser icon and terminal visual refinements.</li>
+    </ul>
+  </div>
+</div>
+
     </section>
     <footer class="desktop-taskbar"><button class="taskbar-start" id="taskbarStart" type="button"><img src="assets/blasidon-b.png" alt=""> BLASIDON</button><button class="taskbar-app" id="taskbarTerminal" type="button"><span class="taskbar-app-glyph">&gt;_</span> Terminal</button><button class="taskbar-app" id="taskbarAbout" type="button"><span class="taskbar-app-glyph">◈</span> About Me</button><button class="taskbar-app" id="taskbarMusic" type="button"><span class="taskbar-app-glyph">♫</span> Music</button><span class="taskbar-spacer"></span><span class="taskbar-session">NOIR / LOCAL SESSION</span><span class="battery-status" id="batteryStatus" title="Battery status"><span class="battery-glyph" id="batteryGlyph">▰</span><span id="batteryPercent">--%</span></span><span class="taskbar-datetime"><time id="taskbarDate"></time><time id="taskbarClock"></time></span></footer>
     <section class="music-window" id="musicWindow" hidden aria-label="Music player">
