@@ -97,6 +97,6 @@ The supplied tracks are stored in `assets/music/`. To replace or add music, plac
 
 
 ## Version 2.0.0
-- Added the requested shell command reference to terminal help.
+- Added some shell commands to terminal help.
 - Made terminal sizing responsive to phone and desktop viewport dimensions.
 - Consolidated terminal-only frame rules; other application windows and terminal command internals remain unchanged.
