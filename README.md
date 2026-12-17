@@ -80,7 +80,6 @@ The supplied tracks are stored in `assets/music/`. To replace or add music, plac
 
 ## Version 1.0.3
 
-- Restored the original monochrome radial/grid desktop wallpaper; the later character wallpaper is no longer used.
 - Replaced the sign-in card with a full-screen, tablet-inspired lock screen showing the local date, large local time and NOIR profile image. Any key or pointer press unlocks the desktop.
 - Moved the Music window into the desktop layer and hardened its open/close handling so both desktop and taskbar launchers work.
 - Application windows can be dragged by their title bars and brought to the front when selected.
@@ -93,7 +92,7 @@ The supplied tracks are stored in `assets/music/`. To replace or add music, plac
 - Application windows can be dragged by their title bars and brought to the front when selected.
 - The terminal workspace is sized within the desktop area and remains above the taskbar.
 - Settings, About and Music windows have responsive maximum sizes and scrollable content.
-- Added live battery percentage and charging state using the browser Battery Status API where the visitor's browser exposes it. Unsupported browsers hide the indicator rather than showing an invented value.
+- Added live battery percentage and charging state using the browser Battery Status API.
 
 
 ## Version 2.0.0
