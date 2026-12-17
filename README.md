@@ -54,14 +54,6 @@ Personal profile information extracted from the supplied source page is stored s
 The terminal occupies the full viewport; the page contains no dashboard or additional site sections.
 
 
-## Version 1.0.3
-
-- Removed redundant lock-screen and topbar clocks; the taskbar is the single date/time display and uses the visitor's local device timezone.
-- Refined the sign-in screen and added a smooth crossfade/zoom transition into the desktop.
-- Disabled text selection across the desktop UI while preserving selection and copying in the terminal.
-- Expanded Settings with System, Games, Appearance and Updates tabs. Theme and sound preferences are saved locally.
-- Added a desktop/taskbar Music app with two supplied MP3 files and standard playback controls.
-- Updated the system version to 1.0.1 (build BLD-101).
 
 ## Music library
 
@@ -93,8 +85,13 @@ The supplied tracks are stored in `assets/music/`. To replace or add music, plac
 - The terminal workspace is sized within the desktop area and remains above the taskbar.
 - Settings, About and Music windows have responsive maximum sizes and scrollable content.
 - Added live battery percentage and charging state using the browser Battery Status API.
+- Removed redundant lock-screen and topbar clocks; the taskbar is the single date/time display and uses the visitor's local device timezone.
+- Refined the sign-in screen and added a smooth crossfade/zoom transition into the desktop.
+- Expanded Settings with System, Games, Appearance and Updates tabs. Theme and sound preferences are saved locally.
+- Added a desktop/taskbar Music app with two supplied MP3 files and standard playback controls.
+- Updated the system version to 1.0.1 (build BLD-101).
 
-
+- 
 ## Version 2.0.0
 - Added some shell commands to terminal help.
 - Made terminal sizing responsive to phone and desktop viewport dimensions.
